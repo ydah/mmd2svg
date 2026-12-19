@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Export Mermaid diagrams as SVG | mmd2svg</title>
+  <meta name="description" content="Convert one diagram or a whole folder using the command line or Ruby API.">
+  <link rel="icon" href="./gem.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <nav aria-label="Project">
+    <a class="brand" href="./"><img src="./gem.svg" width="36" height="36" alt="">mmd2svg</a>
+    <a href="./reference/">Reference Guide</a><a href="https://github.com/ydah/mmd2svg">GitHub <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main>
+  <div class="intro">
+    <h1>Export Mermaid diagrams as SVG</h1>
+    <p>Convert one diagram or a whole folder using the command line or Ruby API.</p>
+    <div class="actions">
+      <a class="primary" href="#start">Get started <span aria-hidden="true">→</span></a>
+      <a href="./reference/">Reference Guide</a>
+    </div>
+  </div>
+  <div class="start" id="start">
+    <section>
+      <h2>Quick start</h2>
+      <p>Install from RubyGems with Ruby ≥ 3.2.0.</p>
+      <pre><code>gem install mmd2svg</code></pre>
+      <a href="https://github.com/ydah/mmd2svg#installation">Installation on GitHub</a>
+      <a href="https://rubygems.org/gems/mmd2svg">Releases on RubyGems</a>
+    </section>
+    <section class="example">
+      <h2>Example <small>Shell</small></h2>
+      <pre tabindex="0"><code># Convert a single file
+mermaid2svg diagram.mmd -o output.svg
+
+# Convert with options
+mermaid2svg diagram.mmd -o output.svg --theme dark --background transparent
+
+# Batch conversion from directory
+mermaid2svg diagrams/ -o output/
+
+# Batch conversion with glob pattern
+mermaid2svg diagrams/*.mmd -o output/
+
+# Recursive directory conversion
+mermaid2svg diagrams/ -o output/ --recursive</code></pre>
+      <a href="https://github.com/ydah/mmd2svg#usage">View example on main <span aria-hidden="true">↗</span></a>
+    </section>
+  </div>
+</main>
+<footer>
+  <a href="https://rubygems.org/gems/mmd2svg">RubyGems</a>
+  <a href="https://github.com/ydah/mmd2svg#readme">README</a>
+  <a href="https://github.com/ydah/mmd2svg/issues">Issues</a>
+</footer>
+</body>
+</html>

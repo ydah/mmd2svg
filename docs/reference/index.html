@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reference Guide | mmd2svg</title>
+  <meta name="description" content="Convert one diagram or a whole folder using the command line or Ruby API.">
+  <link rel="icon" href="../gem.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+  <nav aria-label="Project">
+    <a class="brand" href="../"><img src="../gem.svg" width="36" height="36" alt="">mmd2svg</a>
+    <a href="https://github.com/ydah/mmd2svg">GitHub <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main class="manual">
+  <aside><details open><summary>On this page</summary>
+<a href="#usage">Usage</a>
+<a class="sub" href="#usage-1">Command Line Interface</a>
+<a class="sub" href="#usage-2">Ruby API</a>
+<a class="sub" href="#usage-3">Configuration File</a>
+<a href="#supported-mermaid-diagram-types">Supported Mermaid Diagram Types</a>
+<a href="#error-handling">Error Handling</a>
+<a href="#examples">Examples</a>
+<a class="sub" href="#examples-1">Example 1: Simple Flowchart</a>
+<a class="sub" href="#examples-2">Example 2: Sequence Diagram with Dark Theme</a>
+<a class="sub" href="#examples-3">Example 3: Batch Convert Project Diagrams</a>
+</details></aside>
+  <article>
+    <h1>Reference Guide</h1>
+    <p>Examples and options from the <a href="https://github.com/ydah/mmd2svg#readme">mmd2svg README on main</a>. Check the <a href="https://rubygems.org/gems/mmd2svg">published version</a> for release availability.</p>
+<h2 id="usage">Usage</h2>
+<h3 id="usage-1">Command Line Interface</h3>
+<h4>Basic Usage</h4>
+<pre><code class="language-bash"># Convert a single file
+mermaid2svg diagram.mmd -o output.svg
+
+# Convert with options
+mermaid2svg diagram.mmd -o output.svg --theme dark --background transparent
+
+# Batch conversion from directory
+mermaid2svg diagrams/ -o output/
+
+# Batch conversion with glob pattern
+mermaid2svg diagrams/*.mmd -o output/
+
+# Recursive directory conversion
+mermaid2svg diagrams/ -o output/ --recursive
+</code></pre>
+<h4>CLI Options</h4>
+<pre><code>Options:
+  -o, --output PATH          Output file or directory path (required)
+  -t, --theme THEME          Theme: default, dark, forest, neutral (default: default)
+  -b, --background COLOR     Background color: transparent, white, or #hexcode (default: white)
+  -w, --width WIDTH          Output width in pixels
+  -h, --height HEIGHT        Output height in pixels
+  -c, --config FILE          Config file path (default: .mermaid2svg.yml)
+  -r, --recursive            Process directories recursively
+  --timeout MILLISECONDS     Puppeteer timeout in ms (default: 30000)
+  --skip-errors              Continue processing even if errors occur
+  --version                  Show version
+  --help                     Show help message
+</code></pre>
+<h3 id="usage-2">Ruby API</h3>
+<h4>Single File Conversion</h4>
+<pre><code class="language-ruby">require 'mermaid2svg'
+
+# Render from code string
+mermaid_code = &lt;&lt;~MERMAID
+  graph TD
+    A[Start] --&gt; B[Process]
+    B --&gt; C[End]
+MERMAID
+
+Mermaid2svg.render(mermaid_code, output: 'diagram.svg')
+
+# Render from file
+Mermaid2svg.render('diagram.mmd', output: 'output.svg')
+
+# Get SVG as string
+svg_string = Mermaid2svg.render_to_string(mermaid_code)
+</code></pre>
+<h4>Batch Conversion</h4>
+<pre><code class="language-ruby"># Convert all .mmd files in a directory
+results = Mermaid2svg.render_batch('diagrams/', output_dir: 'output/')
+
+# With glob pattern
+results = Mermaid2svg.render_batch('diagrams/*.mmd', output_dir: 'output/')
+
+# Recursive conversion
+results = Mermaid2svg.render_batch(
+  'diagrams/',
+  output_dir: 'output/',
+  recursive: true
+)
+
+# Check results
+puts &quot;Succeeded: #{results[:succeeded].count}&quot;
+puts &quot;Failed: #{results[:failed].count}&quot;
+</code></pre>
+<h4>With Options</h4>
+<pre><code class="language-ruby">Mermaid2svg.render(
+  mermaid_code,
+  output: 'diagram.svg',
+  theme: 'dark',
+  background_color: 'transparent',
+  width: 800,
+  height: 600
+)
+</code></pre>
+<h4>Global Configuration</h4>
+<pre><code class="language-ruby">Mermaid2svg.configure do |config|
+  config.theme = 'dark'
+  config.background_color = 'transparent'
+  config.puppeteer_timeout = 60000
+end
+
+# Now all renders use these settings
+Mermaid2svg.render(code, output: 'diagram.svg')
+</code></pre>
+<h3 id="usage-3">Configuration File</h3>
+<p>Create a <code>.mermaid2svg.yml</code> file in your project root:</p>
+<pre><code class="language-yaml"># Theme setting
+theme: default  # default, dark, forest, neutral
+
+# Background color
+background_color: white  # transparent, white, or #hexcode
+
+# Output size (optional)
+# width: 800
+# height: 600
+
+# Puppeteer settings
+puppeteer:
+  headless: true
+  timeout: 30000
+  args:
+    - '--no-sandbox'
+    - '--disable-setuid-sandbox'
+
+# Mermaid.js settings
+mermaid:
+  securityLevel: 'loose'
+  startOnLoad: true
+  theme: default
+  logLevel: 'error'
+
+# Batch conversion settings
+batch:
+  recursive: false
+  overwrite: true
+  skip_errors: false
+</code></pre>
+<h2 id="supported-mermaid-diagram-types">Supported Mermaid Diagram Types</h2>
+<p>This gem supports all diagram types that Mermaid.js supports:</p>
+<ul>
+<li>Flowchart</li>
+<li>Sequence Diagram</li>
+<li>Class Diagram</li>
+<li>State Diagram</li>
+<li>Entity Relationship Diagram</li>
+<li>User Journey</li>
+<li>Gantt Chart</li>
+<li>Pie Chart</li>
+<li>Git Graph</li>
+<li>And more...</li>
+</ul>
+<h2 id="error-handling">Error Handling</h2>
+<p>The gem provides custom exceptions for different error scenarios:</p>
+<pre><code class="language-ruby">begin
+  Mermaid2svg.render('invalid.mmd', output: 'out.svg')
+rescue Mermaid2svg::RenderError =&gt; e
+  puts &quot;Render failed: #{e.message}&quot;
+rescue Mermaid2svg::FileNotFoundError =&gt; e
+  puts &quot;File not found: #{e.message}&quot;
+rescue Mermaid2svg::PuppeteerError =&gt; e
+  puts &quot;Puppeteer error: #{e.message}&quot;
+rescue Mermaid2svg::ConfigError =&gt; e
+  puts &quot;Configuration error: #{e.message}&quot;
+end
+</code></pre>
+<h2 id="examples">Examples</h2>
+<h3 id="examples-1">Example 1: Simple Flowchart</h3>
+<pre><code class="language-ruby">code = &lt;&lt;~MERMAID
+  graph LR
+    A[Square Rect] --&gt; B((Circle))
+    A --&gt; C(Round Rect)
+    B --&gt; D{Rhombus}
+    C --&gt; D
+MERMAID
+
+Mermaid2svg.render(code, output: 'flowchart.svg')
+</code></pre>
+<h3 id="examples-2">Example 2: Sequence Diagram with Dark Theme</h3>
+<pre><code class="language-ruby">code = &lt;&lt;~MERMAID
+  sequenceDiagram
+    Alice-&gt;&gt;John: Hello John, how are you?
+    John--&gt;&gt;Alice: Great!
+    Alice-)John: See you later!
+MERMAID
+
+Mermaid2svg.render(
+  code,
+  output: 'sequence.svg',
+  theme: 'dark',
+  background_color: 'transparent'
+)
+</code></pre>
+<h3 id="examples-3">Example 3: Batch Convert Project Diagrams</h3>
+<pre><code class="language-ruby">results = Mermaid2svg.render_batch(
+  'docs/diagrams/',
+  output_dir: 'public/images/',
+  recursive: true,
+  theme: 'forest'
+)
+
+results[:failed].each do |failure|
+  puts &quot;Failed: #{failure[:file]} - #{failure[:error]}&quot;
+end
+</code></pre>
+  </article>
+</main>
+<footer>
+  <a href="https://rubygems.org/gems/mmd2svg">RubyGems</a>
+  <a href="https://github.com/ydah/mmd2svg#readme">README</a>
+  <a href="https://github.com/ydah/mmd2svg/issues">Issues</a>
+</footer>
+</body>
+</html>
