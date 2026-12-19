@@ -1,8 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
-  <title>mmd2svg</title>
-  <path fill="#5821a6" d="M22 4h36l19 23-6 33-31 18L9 60 3 27Z"/>
-  <path fill="#5b3bd8" d="M3 27 22 4h36l19 23-37-12Z"/>
-  <path fill="#54187b" d="M9 60 3 27l15 28 22 23Z"/>
-  <path fill="#5b29d1" d="m71 60 6-33-15 28-22 23Z"/>
-  <path d="M23 28h34v25H23z M24 48l10-11 9 10 5-5 8 9 M47 34h1" fill="none" stroke="white" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" stroke-linecap="round" stroke-linejoin="round">
+  <title>mmd2svg — Mermaid tail with a vector node</title>
+  <path fill="#148D9D" d="M7 8Q37 7 49 32 62 6 93 9 89 43 58 46C53 66 82 67 68 83Q48 103 13 79C56 84 43 66 40 46Q12 43 7 8Z"/>
+  <path fill="#54D1BF" d="M7 8Q37 7 49 32L40 46ZM93 9 58 46 49 32Q62 6 93 9"/>
+  <path stroke="#8358D1" stroke-width="3" fill="none" d="M18 42H81"/>
+  <rect fill="#7451DC" x="40" y="33" width="18" height="18" rx="3"/>
+  <rect fill="#FFFFFF" x="45" y="38" width="8" height="8" rx="0"/>
+  <ellipse fill="#7451DC" cx="17" cy="42" rx="5" ry="5"/>
+  <ellipse fill="#7451DC" cx="82" cy="42" rx="5" ry="5"/>
 </svg>
